@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+/*
+ * Brand/DESIGN.md specifies Camera Plain Variable; Inter variable (wght + opsz axes)
+ * stands in locally from /brand/Inter-VF.ttf until Camera Plain is licensed.
+ */
+@font-face {
+  font-family: "Inter";
+  src: url("/brand/Inter-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* 60% Dominant — Clockwork Blue */
+  --color-blue-mist: #eef3f5;
+  --color-blue-wash: #e2ebef;
+  --color-blue-hairline: #d3e0e6;
+  --color-grid-steel: #b8cad4;
+  --color-sky-steel: #6e96aa;
+  --color-robot-blue: #648796;
+  --color-deep-steel: #46646e;
+
+  /* 30% Secondary — Clockwork Orange */
+  --color-apricot-wash: #f8efe7;
+  --color-copper-border: #e5c8b2;
+  --color-copper-glow: #d27832;
+  --color-robot-orange: #b56330;
+  --color-burnt-rust: #964628;
+
+  /* 10% Accent — Clockwork Black + Supporting Ivory */
+  --color-robot-black: #282828;
+  --color-deep-iron: #1e1e1e;
+  --color-iron-graphite: #2f2f2d;
+  --color-chassis-ivory: #f5f3ee;
+
+  /* Normalized Studio Specimen Plate Mats (sampled directly from Brand photos) */
+  --color-plate-blue: #d6d5d5;
+  --color-plate-orange: #dededd;
+  --color-plate-black: #dddddb;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+  --default-transition-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+:root {
+  --focus-ring: rgba(100, 135, 150, 0.55);
+  --focus-shadow: rgba(40, 40, 40, 0.12) 0px 4px 12px;
+  --btn-inset:
+    rgba(255, 255, 255, 0.2) 0px 0.5px 0px 0px inset,
+    rgba(0, 0, 0, 0.25) 0px 0px 0px 0.5px inset,
+    rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-blue-mist);
+  color: var(--color-iron-graphite);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-blue-mist);
+  color: var(--color-iron-graphite);
+  overflow-x: hidden;
+}
+
+/* Hard ceiling at weight 600 per Brand/DESIGN.md (never 700) */
+h1,
+h2,
+h3,
+h4,
+strong,
+b {
+  font-weight: 600;
+}
+
+.font-editorial-480 {
+  font-weight: 480;
+}
+
+/* Soft atmospheric hero wash blending Sky Steel & subtle Copper Glow over Blue Mist */
+.hero-wash {
+  background:
+    radial-gradient(62% 55% at 80% 18%, rgba(110, 150, 170, 0.2) 0%, rgba(110, 150, 170, 0) 70%),
+    radial-gradient(46% 42% at 14% 84%, rgba(210, 120, 50, 0.09) 0%, rgba(210, 120, 50, 0) 72%),
+    var(--color-blue-mist);
+}
+
+/* Tactile Robot Black Primary CTA */
+.btn-primary {
+  background-color: var(--color-robot-black);
+  color: var(--color-chassis-ivory);
+  border-radius: 6px;
+  box-shadow: var(--btn-inset);
+  font-weight: 400;
+  transition:
+    background-color 160ms var(--ease-snap),
+    transform 160ms var(--ease-snap),
+    box-shadow 160ms var(--ease-snap),
+    opacity 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-deep-iron);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(0);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--focus-shadow), var(--btn-inset);
+}
+
+/* Tactile Burnt Rust Secondary CTA (WCAG AA 5.88:1 resting, >7:1 hover with Chassis Ivory text) */
+.btn-secondary {
+  background-color: var(--color-burnt-rust);
+  color: var(--color-chassis-ivory);
+  border-radius: 6px;
+  box-shadow: var(--btn-inset);
+  font-weight: 400;
+  transition:
+    background-color 160ms var(--ease-snap),
+    transform 160ms var(--ease-snap),
+    box-shadow 160ms var(--ease-snap),
+    opacity 150ms var(--ease-snap);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-burnt-rust) 82%, var(--color-deep-iron));
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(0);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--focus-shadow), var(--btn-inset);
+}
+
+/* Ghost / Outline Button */
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-robot-black);
+  border: 1px solid rgba(40, 40, 40, 0.4);
+  border-radius: 6px;
+  font-weight: 400;
+  transition:
+    border-color 160ms var(--ease-snap),
+    background-color 160ms var(--ease-snap),
+    transform 160ms var(--ease-snap),
+    opacity 150ms ease;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--color-deep-steel);
+  background-color: var(--color-blue-wash);
+  transform: translateY(-1px);
+}
+
+.btn-ghost:active:not(:disabled) {
+  opacity: 0.8;
+  transform: translateY(0);
+}
+
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--focus-shadow);
+}
+
+/* Blue Surface Quiet Control */
+.btn-blue-surface {
+  background-color: var(--color-blue-wash);
+  color: var(--color-robot-black);
+  border: 1px solid var(--color-blue-hairline);
+  border-radius: 6px;
+  font-weight: 400;
+  transition:
+    border-color 160ms var(--ease-snap),
+    background-color 160ms var(--ease-snap),
+    opacity 150ms ease;
+}
+
+.btn-blue-surface:hover:not(:disabled) {
+  border-color: var(--color-robot-blue);
+}
+
+.btn-blue-surface:active:not(:disabled) {
+  opacity: 0.8;
+}
+
+.btn-blue-surface:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Form Input per Brand/DESIGN.md */
+.ca-input {
+  background-color: var(--color-chassis-ivory);
+  color: var(--color-robot-black);
+  border: 1px solid var(--color-blue-hairline);
+  border-radius: 6px;
+  transition: border-color 150ms var(--ease-snap), box-shadow 150ms var(--ease-snap);
+}
+
+.ca-input::placeholder {
+  color: rgba(40, 40, 40, 0.58);
+}
+
+.ca-input:focus {
+  outline: none;
+  border-color: var(--color-deep-steel);
+  box-shadow: 0 0 0 2px var(--focus-ring), var(--focus-shadow);
+}
+
+/* Subtle photo zoom on interactive plate links only */
+.ca-plate-link .ca-plate-img {
+  transition: transform 320ms var(--ease-snap);
+}
+
+.ca-plate-link:hover .ca-plate-img {
+  transform: scale(1.022);
+}
+
+/* Single calm hero entrance on load */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 480ms var(--ease-snap) both;
+}
+
+.hero-enter-delay {
+  animation: heroEnter 540ms var(--ease-snap) 80ms both;
+}
+
+/* Swiss knife-cut wipe across Week Lab blocks */
+@keyframes knifeSlice {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.knife-line {
+  transform-origin: left center;
+  animation: knifeSlice 340ms var(--ease-snap) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter,
+  .hero-enter-delay,
+  .knife-line {
+    animation: none;
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled),
+  .btn-ghost:hover:not(:disabled),
+  .ca-plate-link:hover .ca-plate-img {
+    transform: none;
+  }
+}
+
+/* Bespoke WebVTT caption styling for films without burned-in subtitles */
+video::cue {
+  font-family: var(--font-sans);
+  font-weight: 480;
+  color: var(--color-chassis-ivory);
+  background-color: rgba(30, 30, 30, 0.86);
+  line-height: 1.4;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--color-robot-black);
+  color: var(--color-chassis-ivory);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Print stylesheet: print "Your starting list" cleanly as a one-page handout */
+@media print {
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1e1e1e !important;
+  }
+  #starting-list-sheet {
+    border: 1px solid #282828 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
