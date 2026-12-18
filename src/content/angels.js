@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/asset'
+
 export const ANGEL_TRIO = [
   {
     id: 'guide',
@@ -6,8 +8,8 @@ export const ANGEL_TRIO = [
     role: 'Start with one safe First Win',
     title: 'Plain-English AI Literacy',
     body: 'Start in plain English with free live Google Meet workshops, a calm weekly briefing, and one 1-hour starter kit—so your team learns what AI does, where to block it from sensitive data, and how to fix snags yourself.',
-    plateWebp: '/images/angel-blue-plate.webp',
-    plateJpg: '/images/angel-blue-plate.jpg',
+    plateWebp: assetUrl('images/angel-blue-plate.webp'),
+    plateJpg: assetUrl('images/angel-blue-plate.jpg'),
     plateBgClass: 'bg-plate-blue',
     alt: 'Blue Clockwork Angel robot waving with cardboard halo and paper wings',
     actionLabel: 'See workshops & sample briefing',
@@ -21,8 +23,8 @@ export const ANGEL_TRIO = [
     role: 'Grow at your own pace',
     title: 'Your Small Team of AI Helpers',
     body: 'Once you run a couple of workflows reliably on your own PC or Mac, snap on modular written playbooks—Marketing, Outreach, Grants, Admin—guided by an AI coordinator where nothing goes out without your OK.',
-    plateWebp: '/images/angel-orange-plate.webp',
-    plateJpg: '/images/angel-orange-plate.jpg',
+    plateWebp: assetUrl('images/angel-orange-plate.webp'),
+    plateJpg: assetUrl('images/angel-orange-plate.jpg'),
     plateBgClass: 'bg-plate-orange',
     alt: 'Orange Clockwork Angel robot standing with cardboard halo and paper wings',
     actionLabel: 'Try the First Win starter kits',
@@ -36,8 +38,8 @@ export const ANGEL_TRIO = [
     role: 'Builders pitching in',
     title: 'Tech Volunteers & Wanted Modules',
     body: 'Volunteer AI builders and creators contribute free public starter kits from nonprofit requests—and optionally connect directly with lean teams on their own terms when a group wants an extra hand.',
-    plateWebp: '/images/angel-black-plate.webp',
-    plateJpg: '/images/angel-black-plate.jpg',
+    plateWebp: assetUrl('images/angel-black-plate.webp'),
+    plateJpg: assetUrl('images/angel-black-plate.jpg'),
     plateBgClass: 'bg-plate-black',
     alt: 'Black Clockwork Angel robot standing with cardboard halo and paper wings',
     actionLabel: 'Volunteer as an AI builder',

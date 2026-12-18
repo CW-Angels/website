@@ -1,4 +1,5 @@
 import SignupForm from './SignupForm'
+import { assetUrl } from '../utils/asset'
 
 export default function ClosingEndCard() {
   return (
@@ -29,7 +30,7 @@ export default function ClosingEndCard() {
           <div className="lg:col-span-5">
             <div className="rounded-[12px] border border-blue-hairline border-t-4 border-t-copper-glow bg-chassis-ivory px-6 py-10 text-center sm:px-10">
               <img
-                src="/brand/clockwork-angels-lockup.svg"
+                src={assetUrl('brand/clockwork-angels-lockup.svg')}
                 alt="Clockwork Angels winged gear logo and wordmark"
                 width="512"
                 height="370"

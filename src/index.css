@@ -2,15 +2,9 @@
 
 /*
  * Brand/DESIGN.md specifies Camera Plain Variable; Inter variable (wght + opsz axes)
- * stands in locally from /brand/Inter-VF.ttf until Camera Plain is licensed.
+ * is declared via @font-face in index.html using %BASE_URL%brand/Inter-VF.ttf so it
+ * resolves cleanly on localhost, GitHub Pages subpaths, and custom domains.
  */
-@font-face {
-  font-family: "Inter";
-  src: url("/brand/Inter-VF.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 
 @theme {
   /* 60% Dominant — Clockwork Blue */

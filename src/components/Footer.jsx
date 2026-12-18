@@ -1,4 +1,5 @@
 import { NAV_LINKS } from '../content/site'
+import { assetUrl } from '../utils/asset'
 
 export default function Footer() {
   return (
@@ -12,7 +13,7 @@ export default function Footer() {
                 className="inline-flex items-center gap-3 rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-robot-blue"
               >
                 <img
-                  src="/brand/clockwork-angels-mark.svg"
+                  src={assetUrl('brand/clockwork-angels-mark.svg')}
                   alt="Clockwork Angels emblem"
                   width="48"
                   height="28"

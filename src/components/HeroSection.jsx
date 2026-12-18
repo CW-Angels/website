@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDown } from 'lucide-react'
 import FilmTheatre from './FilmTheatre'
 import SignupForm from './SignupForm'
+import { assetUrl } from '../utils/asset'
 
 export default function HeroSection({ heroEmailRef, onFocusSignup, onWatchKitchenTable }) {
   const [theatreExpanded, setTheatreExpanded] = useState(false)
@@ -68,7 +69,7 @@ export default function HeroSection({ heroEmailRef, onFocusSignup, onWatchKitche
                   className="group flex cursor-pointer items-start gap-1 rounded-[12px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-robot-blue"
                 >
                   <img
-                    src="/images/angel-pointing-left.png"
+                    src={assetUrl('images/angel-pointing-left.png')}
                     alt="Orange Clockwork Angel robot smiling and pointing left toward the signup form"
                     width="714"
                     height="785"

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { LAUNCH } from '../config/launch'
 import { NAV_LINKS } from '../content/site'
+import { assetUrl } from '../utils/asset'
 
 export default function Navbar({ onFocusSignup }) {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -56,7 +57,7 @@ export default function Navbar({ onFocusSignup }) {
             className="flex items-center gap-3 rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-robot-blue"
           >
             <img
-              src="/brand/clockwork-angels-mark.svg"
+              src={assetUrl('brand/clockwork-angels-mark.svg')}
               alt="Clockwork Angels emblem"
               width="48"
               height="28"
